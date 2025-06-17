@@ -4,6 +4,7 @@ This repo is for a small app I am creating for myself that will keep track of Ca
 
 This is the repo structure.
 
+```
 basketball-stats/
 ├── backend/
 │   └── app.py              # Python backend (Fast Api)
@@ -14,3 +15,4 @@ basketball-stats/
 │   │   └── main.ts         # Your TS code
 │   └── js/                 # Compiled JS goes here
 │       └── main.js         # Output of TypeScript
+```
