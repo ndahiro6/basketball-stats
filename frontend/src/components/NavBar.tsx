@@ -1,19 +1,23 @@
+import { Link } from "react-router-dom";
+
 interface Props {
   brandName: string;
+  player1: string;
+  player2: string;
 }
 
-const NavBar = ({ brandName }: Props) => {
+const NavBar = ({ brandName, player1, player2 }: Props) => {
   return (
     <nav className="navbar navbar-expand-lg bg-body-tertiary">
       <div className="container-fluid">
-        <a className="navbar-brand" href="#">
+        <Link className="navbar-brand" to="/">
           <span
             className="text-primary"
             style={{ color: "dark blue", fontWeight: "bold" }}
           >
             {brandName}
           </span>
-        </a>
+        </Link>
         <button
           className="navbar-toggler"
           type="button"
@@ -29,14 +33,14 @@ const NavBar = ({ brandName }: Props) => {
           {/* Main navigation items on the left */}
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
             <li className="nav-item">
-              <a className="nav-link" href="#">
-                LeBron James
-              </a>
+              <Link className="nav-link" to={`/${player1}`}>
+                {player1}
+              </Link>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#">
-                Caitlin Clark
-              </a>
+              <Link className="nav-link" to={`/${player2}`}>
+                {player2}
+              </Link>
             </li>
           </ul>
 
