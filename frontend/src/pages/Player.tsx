@@ -7,7 +7,22 @@ interface Props {
 function RenderPlayer({ player }: Props) {
   return (
     <div className="container mt-4">
-          <h1 className="mb-4">{player.name}</h1>
+      <h1 className="mb-4">{player.name}</h1>
+      <div className="d-flex gap-4 align-items-start">
+        <div className="flex-shrink-0">
+          <img
+            src={player.image}
+            alt={player.name}
+            className="rounded shadow"
+            style={{
+              width: "375px",
+              height: "225px",
+              objectFit: "cover"
+            }}
+          />
+        </div>
+
+        <div className="flex-fill">
           <div className="card">
             <div className="card-body">
               <h5 className="card-title">{player.description}</h5>
@@ -19,6 +34,8 @@ function RenderPlayer({ player }: Props) {
               </ul>
             </div>
           </div>
+        </div>
+      </div>
     </div>
   );
 }

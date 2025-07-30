@@ -6,6 +6,7 @@ export interface PlayerData {
   team: string;
   height: string;
   additionalInfo: string;
+  image: string;
 }
 
 export const lebronData: PlayerData = {
@@ -15,15 +16,17 @@ export const lebronData: PlayerData = {
   position: "Small Forward / Power Forward",
   team: "Los Angeles Lakers",
   height: "6'9\"",
-  additionalInfo: "From Akron, Ohio"
+  additionalInfo: "From Akron, Ohio",
+  image: "/images/lebron.jpg"
 };
 
 export const caitlinData: PlayerData = {
   name: "Caitlin Clark",
   nickname: "CC",
-  description: "Very high profile player who needs a bodyguard (her teammate Sophie Cunningham) to protect her from the haters.",
+  description: "High profile player who needs a bodyguard (teammate Sophie Cunningham) to protect her from the haters.",
   position: "Point Guard",
   team: "Indiana Fever",
   height: "6'0\"",
-  additionalInfo: "From somewhere in the Midwest"
+  additionalInfo: "From somewhere in the Midwest",
+  image: "/images/caitlin.jpg"
 };
