@@ -3,8 +3,8 @@
 from pydantic import BaseModel
 
 
-class Player(BaseModel):
-    """Player model."""
+class PlayerStats(BaseModel):
+    """Player stats model."""
 
     id: int
     name: str
