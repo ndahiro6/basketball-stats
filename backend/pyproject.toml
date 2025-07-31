@@ -6,8 +6,12 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115.13",
+    "nba-api>=1.10.0",
     "numpy>=2.3.0",
     "pandas>=2.3.0",
     "polars>=1.30.0",
     "pydantic>=2.11.7",
+    "pytest>=8.4.1",
+    "sqlalchemy>=2.0.42",
+    "uvicorn>=0.35.0",
 ]

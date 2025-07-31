@@ -1,5 +1,7 @@
-import uvicorn  # noqa: D100
-from fastapi import FastAPI  # noqa: D100
+"""Module for FastAPI app."""
+
+import uvicorn
+from fastapi import FastAPI
 
 app = FastAPI()
 
