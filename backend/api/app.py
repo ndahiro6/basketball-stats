@@ -1,7 +1,13 @@
-import uvicorn  # noqa: D100
-from fastapi import FastAPI  # noqa: D100
+"""Module for FastAPI app."""
+
+import uvicorn
+from fastapi import FastAPI
+
+from .routes import router
 
 app = FastAPI()
+
+app.include_router(router)
 
 
 @app.get("/")
