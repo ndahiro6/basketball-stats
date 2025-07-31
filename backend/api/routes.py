@@ -1,9 +1,10 @@
 """Module for routes."""
 
 from fastapi import APIRouter
-from models import PlayerStats
 from nba_api.stats.endpoints import CommonPlayerInfo
-from utils import parse_player_info
+
+from .models import PlayerStats
+from .utils import parse_player_info
 
 router = APIRouter()
 

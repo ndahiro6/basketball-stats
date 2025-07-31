@@ -1,6 +1,6 @@
 """Module for utils."""
 
-from models import PlayerStats
+from .models import PlayerStats
 
 
 def parse_player_info(player_info_dict: dict) -> PlayerStats:
