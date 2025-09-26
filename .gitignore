@@ -108,7 +108,6 @@ __pypackages__/
 .env.*
 .envrc
 .*.envrc
-.envrc.*
 .nvmrc
 .venv
 env/
@@ -200,5 +199,4 @@ modules/**/*.zip
 # scratch
 lakehouse/scratch/*
 scratch/*
-*.code-workspace
 /ams-backend/api-requests/
