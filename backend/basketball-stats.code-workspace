@@ -15,7 +15,12 @@
 		"python.testing.pytestPath": "${workspaceFolder}/.venv/bin/pytest",
 		"python.testing.pytestArgs": [
 			"tests"
-		]
+		],
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "charliermarsh.ruff",
+		"ruff.lint.enable": true,
+  		"ruff.format.enable": true,
+  		"ruff.path": ["${workspaceFolder}/.venv/bin/ruff"]
 	},
 	"launch": {
 		"version": "0.2.0",

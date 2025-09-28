@@ -1,9 +1,14 @@
 """Module for postgres database connection."""
-import os
-from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
-from sqlalchemy.orm import declarative_base
 
-Base = declarative_base()
+import os
+
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.orm import DeclarativeBase
+
+
+class Base(DeclarativeBase):
+    pass
+
 
 url = (
     f"postgresql+asyncpg://"
@@ -13,6 +18,7 @@ url = (
 
 engine = create_async_engine(url, echo=True)
 SessionLocal = async_sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
 
 async def get_db():
     async with SessionLocal() as session:

@@ -20,4 +20,16 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest-asyncio>=1.1.0",
+    "ruff>=0.13.2",
 ]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+select = ["E", "F", "I"]  # E=pycodestyle, F=pyflakes, I=import sorting
+ignore = []
+
+[tool.ruff.format]
+line-ending = "lf"
+quote-style = "double"
+indent-style = "space"
