@@ -1,10 +1,11 @@
 """Module for postgres database connection."""
 
+import asyncio
 import os
 
-from sqlalchemy import MetaData
-from sqlalchemy.ext.asyncio import create_async_engine
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy import ForeignKey, Integer, MetaData, String
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.orm import DeclarativeBase, mapped_column, relationship
 
 
 class Base(DeclarativeBase):
@@ -19,6 +20,26 @@ class Base(DeclarativeBase):
     )
 
 
+class Team(Base):
+    """Team table."""
+
+    __tablename__ = "teams"
+    id = mapped_column(Integer, primary_key=True)
+    name = mapped_column(String)
+    abbreviation = mapped_column(String)
+    city = mapped_column(String)
+
+
+class Player(Base):
+    """Player table."""
+
+    __tablename__ = "players"
+    id = mapped_column(Integer, primary_key=True)
+    name = mapped_column(String)
+    team_id = mapped_column(Integer, ForeignKey("teams.id"))
+    team = relationship("Team", back_populates="players")
+
+
 url = (
     f"postgresql+asyncpg://"
     f"{os.getenv('DB_USERNAME')}:{os.getenv('DB_PASSWORD')}"
@@ -26,5 +47,20 @@ url = (
 )
 
 engine = create_async_engine(url, echo=True)
+SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 
-Base.metadata.create_all()
+
+async def init_db() -> None:
+    """Initialize database by creating tables if they don’t exist."""
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+
+
+async def get_db():
+    """Provide a session for dependency injection."""
+    async with SessionLocal() as session:
+        yield session
+
+
+if __name__ == "__main__":
+    asyncio.run(init_db())

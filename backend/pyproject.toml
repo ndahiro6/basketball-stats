@@ -28,7 +28,7 @@ line-length = 88
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I"]  # E=pycodestyle, F=pyflakes, I=import sorting
+select = ["E", "F", "I"]  # I = isort-style import sorting
 ignore = []
 
 [tool.ruff.format]

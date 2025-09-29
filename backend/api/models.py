@@ -2,30 +2,7 @@
 
 from typing import Optional
 
-from database import Base
 from pydantic import BaseModel
-from sqlalchemy import ForeignKey, Integer, String
-from sqlalchemy.orm import mapped_column, relationship
-
-
-class Team(Base):
-    """Team table."""
-
-    __tablename__ = "teams"
-    id = mapped_column(Integer, primary_key=True)
-    name = mapped_column(String)
-    abbreviation = mapped_column(String)
-    city = mapped_column(String)
-
-
-class Player(Base):
-    """Player table."""
-
-    __tablename__ = "players"
-    id = mapped_column(Integer, primary_key=True)
-    name = mapped_column(String)
-    team_id = mapped_column(Integer, ForeignKey("teams.id"))
-    team = relationship("Team", back_populates="players")
 
 
 class PlayerStats(BaseModel):
