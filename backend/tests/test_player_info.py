@@ -1,6 +1,7 @@
 """Module for test player info."""
 
 import pytest
+
 from api.routes import get_player_stats
 
 

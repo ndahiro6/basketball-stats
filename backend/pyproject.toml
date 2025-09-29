@@ -5,6 +5,8 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.16.5",
+    "asyncpg>=0.30.0",
     "fastapi>=0.115.13",
     "nba-api>=1.10.0",
     "numpy>=2.3.0",
@@ -19,4 +21,18 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest-asyncio>=1.1.0",
+    "ruff>=0.3.0",  
 ]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]  # I = isort-style import sorting
+ignore = []
+
+[tool.ruff.format]
+line-ending = "lf"
+quote-style = "double"
+indent-style = "space"
