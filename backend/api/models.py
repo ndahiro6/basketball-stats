@@ -9,6 +9,8 @@ from sqlalchemy.orm import mapped_column, relationship
 
 
 class Team(Base):
+    """Team table."""
+
     __tablename__ = "teams"
     id = mapped_column(Integer, primary_key=True)
     name = mapped_column(String)
@@ -17,6 +19,8 @@ class Team(Base):
 
 
 class Player(Base):
+    """Player table."""
+
     __tablename__ = "players"
     id = mapped_column(Integer, primary_key=True)
     name = mapped_column(String)

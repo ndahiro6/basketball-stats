@@ -1,10 +1,11 @@
 """Module for test database."""
 
 import os
+
 import pytest
-from unittest.mock import patch, AsyncMock
-from sqlalchemy.exc import SQLAlchemyError
-from api.database import get_db, url, engine, SessionLocal, Base
+
+from api.database import engine, url
+
 
 @pytest.mark.asyncio
 def test_url_construction_with_env_vars():
