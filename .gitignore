@@ -161,42 +161,12 @@ seed/production/profiles_hub.*
 *.tfstate
 *.tfstate.*
 
-# Java compile ignores
-target/
-
-# Java test resource copy ignore
-ams-backend/ams-api/src/test/resources/liquibase/*
-ams-backend/ams-api/src/test/resources/opensearch-index/*
-
-# Local database directory
-database/ams_data/*
-localstack/data/*
-
 # Yarn things
 **/.yarn/*
 
-# Terraform
-*.plan
-*.tfstate
-*.lock.hcl
-*/.terraform/terraform.tfstate
-*/.terraform/modules/modules.json
-.terraform/
-**/.terraform/
-modules/**/*.zip
-**/.terraform
-**/.bak
-*.zip
-**/build/
-
-# parquet files
 *.parquet
 
 # node
 .npmrc
 **/coverage
 
-# scratch
-lakehouse/scratch/*
-scratch/*
-/ams-backend/api-requests/

@@ -7,23 +7,39 @@ This repo is for a small app I am creating for myself that will keep track of Ca
 ```
 basketball-stats/
 ├── backend/
-│   └── app.py              # Python backend (FastAPI)
+│   ├── api/                 # FastAPI application
+│   │   ├── app.py           # FastAPI app entry
+│   │   ├── database.py      # DB engine/session setup
+│   │   ├── models.py        # SQLAlchemy models
+│   │   ├── routes.py        # API routes
+│   │   └── utils.py         # Helper utilities
+│   ├── migrations/          # Alembic migrations
+│   ├── tests/               # Backend tests
+│   ├── docker-compose.yaml  # Postgres + pgAdmin
+│   └── start.sh             # Backend start helper
 ├── frontend/
 │   └── src/
-│       ├── components/     # Reusable React components
-│       ├── constants/      # Player data and type definitions
-│       ├── pages/          # Page components
-│       └── App.tsx         # Main app with routing
+│       ├── components/      # Reusable React components
+│       ├── constants/       # Player data and type definitions
+│       ├── pages/           # Page components
+│       └── App.tsx          # Main app with routing
 └── README.md
 ```
 
 ## Getting Started
 
-### Frontend
+### Frontend init
 ```bash
 cd frontend
 npm install
 npm run dev
+```
+
+### Backend init
+```bash
+cd backend
+docker compose up -d
+./start.sh api
 ```
 
 ## Navigation

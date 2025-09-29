@@ -9,7 +9,7 @@ case $1 in
 
   api)
     echo "Starting Basketball Stats API server..."
-    uv run uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+    uv run uvicorn api.app:app --host 0.0.0.0 --port 8000 --reload
     ;;
 
   *)
